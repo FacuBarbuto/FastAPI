@@ -7,3 +7,9 @@ def read_root():
 @app.get("/hola")
 def hola_mundo():
     return {"Hola": "Mundo"}
+@app.get("/items/{item_id}")
+def read_item(item_id: int, q: Union[str, None] = None):
+    return {"item_id": item_id, "q": q}
+@app.get("/calculadora")
+def calculadora(n1: float,n3:float):
+    return{"suma": n1+n3}
