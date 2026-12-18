@@ -18,3 +18,6 @@ def read_item(item_id: int, q: Union[str, None] = None):
 @app.get("/calculadora")
 def calculadora(n1: float,n3:float):
     return{"suma": n1+n3}
+@app.put("/items/{item_id}")
+def update_item(item_id: int, item: item):
+    return {"item_name": item.name, "item_id": item_id, "item_price": item.price, "item_offer": item.is_offer}
